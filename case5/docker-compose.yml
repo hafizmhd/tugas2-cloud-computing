@@ -1,0 +1,37 @@
+version: '3'
+
+services:
+  app1:
+    image: nginx:alpine
+    volumes:
+      - ./app1:/usr/share/nginx/html
+    networks:
+      - tugas2-network
+  app2:
+    image: nginx:alpine
+    volumes:
+      - ./app2:/usr/share/nginx/html
+    networks:
+      - tugas2-network
+  app3:
+    image: nginx:alpine
+    volumes:
+      - ./app3:/usr/share/nginx/html
+    networks:
+      - tugas2-network
+  loadbalancer:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./lb:/etc/nginx/conf.d
+    networks:
+      - tugas2-network
+    depends_on:
+      - app1
+      - app2
+      - app3
+
+networks:
+  tugas2-network:
+    driver: bridge
